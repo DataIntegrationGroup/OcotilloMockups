@@ -1956,8 +1956,9 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .tbl.lm .td{padding-top:3pt;padding-bottom:3pt}
 .tbl.lm .td.note{font-size:8pt;text-align:left}
 .nm{flex:1;display:flex;flex-direction:column}
-.nmbox{flex:0 0 auto;display:flex;flex-direction:column;gap:4pt;border:1pt solid var(--fn-band);border-top:0;padding:4pt 6pt 8pt}
+.nmbox{flex:1 1 auto;display:flex;flex-direction:column;gap:4pt;border:1pt solid var(--fn-band);border-top:0;padding:4pt 6pt 8pt}
 .nm>.band{display:flex;justify-content:space-between;align-items:baseline;gap:8pt}
+.nm-notes{flex:1 1 auto;align-items:stretch;min-height:24pt}
 .nm .band-prev{color:var(--fn-onband);font-size:8pt;font-weight:600;letter-spacing:0;text-transform:none;text-align:right;font-variant-numeric:tabular-nums}
 .wf{display:flex;flex-direction:column;gap:1.5pt}
 .wf.inl{flex-direction:row;align-items:flex-end;gap:4pt}
@@ -1967,8 +1968,10 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .wbox.tall{height:38pt;background:none;border:0;border-bottom:.75pt solid var(--fn-rule)}
 .wbox.notes{height:72pt}
 .wbox.line{height:12pt;background:none;border:0;border-bottom:.75pt solid var(--fn-rule)}
+.wrow.single{border-bottom:.75pt solid var(--fn-rule)}
+.wbox.line.bare{border-bottom:0}
 .wrow{display:grid;grid-template-columns:repeat(3,1fr);column-gap:8pt}
-.mgrid{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto;grid-auto-rows:21px;border-left:.75pt solid var(--fn-rule)}
+.mgrid{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto;grid-auto-rows:15.75pt;border-left:.75pt solid var(--fn-rule)}
 .mgrid>div{border-right:.75pt solid var(--fn-rule);border-bottom:.75pt solid var(--fn-rule);font-size:7.5pt;padding:2pt 4pt;display:flex;align-items:center}
 .mgrid .th{background:var(--fn-head);color:var(--fn-onband);font-size:7pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;justify-content:center;border-right-color:var(--fn-headrule);border-bottom-color:var(--fn-rule);min-height:13pt}
 .mgrid .th.end{border-right-color:var(--fn-rule)}
@@ -2001,6 +2004,17 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .hyd .pt{fill:var(--paper);stroke:var(--fn-accent);stroke-width:1}
 .hyd .cur{fill:var(--destructive);stroke:var(--paper);stroke-width:1.2}
 .hyd .cl{font-size:7.5px;fill:var(--destructive);font-weight:700;font-family:inherit}
+/* Today's Measurement — the owner page's write-in box, verbatim from the
+   original mockup (navy box, one continuous write line, ft at the right). */
+.tm{border:1pt solid var(--fn-accent);border-radius:2pt;padding:4pt 8pt 5pt;
+ background:color-mix(in srgb, var(--fn-accent) 7%, var(--paper))}
+.dark .tm{background:color-mix(in srgb, var(--fn-accent) 14%, var(--paper))}
+.tm .tt{font-family:var(--font-heading);font-size:9.5pt;font-weight:700;color:var(--fn-accent)}
+.tm .ts{font-size:8pt;color:var(--fn-muted);margin-top:.5pt}
+.tm-line{display:flex;align-items:flex-end;gap:20pt;height:16pt;margin-top:3pt;
+ border-bottom:.75pt solid var(--fn-accent)}
+.tm-line span{font-size:8pt;color:var(--fn-muted);padding-bottom:1.5pt}
+.tm-line .u{margin-left:auto}
 .foot{margin-top:auto;border-top:.75pt solid var(--fn-rule);padding-top:8pt;display:flex;flex-direction:column;gap:6pt}
 .foot .r1{display:flex;justify-content:space-between;align-items:flex-start}
 .qrblk{display:flex;flex-direction:column;gap:3pt}
@@ -2041,6 +2055,18 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
       Ethan Mamer, 04/14 <em>Jordan Tate</em> — a fabricated stand-in for the app's JT); the note
       areas stay compact on purpose, because Liz wants everything compressed onto the one page
       rather than taller note boxes.</li>
+    <li><strong>Rob, 2026-11-30 (pass 5):</strong> the New Measurement grid drops <em>Tape Correction</em>,
+      <em>WL Below MP</em> and <em>MP Correction</em> — five rows remain, Time through DTW BGS — and the
+      freed height goes to the <em>Notes</em> box, which is now the one expanding field in that block.
+      Date and Staff sit above a single continuous rule instead of two broken segments.
+      Page 1 also drops the <em>Well Depth (ft)</em> / <em>MP Height (ft)</em> pair, so MP Description
+      runs straight into Last Measurements; both values now appear only on page 2's info band.
+      Page 2 carries <em>Today's Measurement</em> between the hydrograph and the measurement table,
+      copied from the original owner page — navy box, “Your water level measured on this visit:”,
+      one continuous Date / Depth to water rule with <em>ft</em> at the right. The room comes out of
+      the hydrograph, which is shortened to 166 pt of plot from 226 (Liz: it can shrink to accommodate it).
+      The grid rows sit on 15.75 pt (21 px) instead of 16 pt, so every rule lands on a whole pixel and
+      they all print at one weight.</li>
     <li><strong>Still open:</strong> in a batch with page 2 switched on, repeat the owner page
       after every well or once per packet.</li>
   </ul>
@@ -2056,7 +2082,6 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 <div class="ruled-field"><span class="k">Location Notes</span><div class="rule-area plain" style="min-height:36pt">Well is inside a fenced enclosure 40 ft west of the stock tank: 6-in steel casing with locking cap, solar panel on the north side. Ranch dogs loose near the house; stay in the truck until someone comes out.</div></div>
 <div class="ruled-field"><span class="k">Directions</span><div class="rule-area plain" style="min-height:36pt">From Quemado, west on US-60 for 6.2 mi, left (south) on CR B-021. Continue 3.8 mi on graded dirt to the cattle guard, then right at the green ranch gate (chained, not locked). Two-track 0.6 mi to the windmill; high clearance after rain.</div></div>
 <div class="ruled-field"><span class="k">MP Description</span><div class="rule-area plain" style="min-height:18pt">Top of PVC sounding tube, north side of 6-in steel casing, notched. Previous MP was top of casing (2.45 ft) before the tube was installed 06/09/2022.</div></div>
-<div class="rf-pair"><div class="ruled-field"><span class="k">Well Depth (ft)</span><div class="rule-area" style="min-height:12pt">312.00</div></div><div class="ruled-field"><span class="k">MP Height (ft)</span><div class="rule-area" style="min-height:12pt">2.10</div></div></div>
 </div><div class="photos">
 <div class="photo"><div class="frame"></div><div class="cap" title="WL0217_1.jpg">well casing, MP notch</div></div>
 <div class="photo"><div class="frame"></div><div class="cap" title="WL0217_2.jpg">enclosure from gate</div></div>
@@ -2110,10 +2135,10 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 </div>
 </div>
 <div class="nm"><div class="band"><span>New Measurement</span><span class="band-prev">Previous DTW Below MP: 41.62 ft (10/21/2026)</span></div><div class="nmbox">
-<div class="wrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="wf"><span class="k">Date (MM/DD/YYYY)</span><div class="wbox line"></div></div><div class="wf"><span class="k">Staff</span><div class="wbox line"></div></div></div>
-<div class="mgrid"><div class="th"></div><div class="th">M1</div><div class="th">M2</div><div class="th">M3</div><div class="th">M4</div><div class="th end">M5</div><div class="rl">Time (24 h)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Hold (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Cut (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Tape Correction (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">WL Below MP (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">MP Correction (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">DTW Below MP (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">DTW BGS (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div></div>
+<div class="wrow single" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="wf"><span class="k">Date (MM/DD/YYYY)</span><div class="wbox line bare"></div></div><div class="wf"><span class="k">Staff</span><div class="wbox line bare"></div></div></div>
+<div class="mgrid"><div class="th"></div><div class="th">M1</div><div class="th">M2</div><div class="th">M3</div><div class="th">M4</div><div class="th end">M5</div><div class="rl">Time (24 h)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Hold (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Cut (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">DTW Below MP (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">DTW BGS (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div></div>
 <div class="wrow" style="grid-template-columns:1fr 1fr"><div class="wf inl"><span class="k">Method</span><div class="wbox line"></div></div><div class="wf inl"><span class="k">Level Status</span><div class="wbox line"></div></div></div>
-<div class="ruled-field notes-row"><span class="k">Notes</span><div class="rule-area boxed plain" style="min-height:24pt"></div></div>
+<div class="ruled-field notes-row nm-notes"><span class="k">Notes</span><div class="rule-area boxed plain"></div></div>
 </div></div></section>
 <section class="sheet p2" aria-label="Page 2 Owner Leave-Behind">
 <header class="hdr2"><svg class="logo" viewBox="0 0 80 50" width="80pt" height="50pt" aria-label="Logo">
@@ -2125,66 +2150,69 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 <text x="47" y="38" fill="#cfe0ec" font-size="5.2" font-family="Public Sans, Outfit, sans-serif">Mineral Res.</text>
 </svg><div><h1>Your Well: Mesa Redonda Ranch Well 2</h1><div class="sub">Healy Collaborative Groundwater Monitoring Network</div></div></header>
 <div class="fn-info"><div class="row"><div class="kv"><span class="k">Site Name</span><span class="v">Mesa Redonda Ranch Well 2</span></div><div class="kv"><span class="k">Well Depth</span><span class="v">312.00 ft</span></div><div class="kv"><span class="k">MP Height</span><span class="v">2.10 ft</span></div></div><div class="row row2"><div class="kv"><span class="k">Point ID</span><span class="v">WL-0217</span></div><div class="kv"><span class="k">OSE #</span><span class="v">G-04218-POD1</span></div></div></div>
-<div class="hydbox"><div class="hydhead"><h2>Depth to Water · 2018–2026</h2><span class="hydcap">Most recent: ________ ft on ___/___/______</span></div><svg class="hyd" viewBox="0 0 555 274" width="555pt" height="274pt" role="img" aria-label="Depth to water hydrograph">
-<rect x="46" y="14" width="493" height="226" fill="#fbfcfd" stroke="none"/>
-<line x1="46" y1="14.0" x2="539" y2="14.0" class="g"/>
-<text x="41" y="16.5" class="tk" text-anchor="end">37.0</text>
-<line x1="46" y1="46.3" x2="539" y2="46.3" class="g"/>
-<text x="41" y="48.8" class="tk" text-anchor="end">37.5</text>
-<line x1="46" y1="78.6" x2="539" y2="78.6" class="g"/>
-<text x="41" y="81.1" class="tk" text-anchor="end">38.0</text>
-<line x1="46" y1="110.9" x2="539" y2="110.9" class="g"/>
-<text x="41" y="113.4" class="tk" text-anchor="end">38.5</text>
-<line x1="46" y1="143.1" x2="539" y2="143.1" class="g"/>
-<text x="41" y="145.6" class="tk" text-anchor="end">39.0</text>
-<line x1="46" y1="175.4" x2="539" y2="175.4" class="g"/>
-<text x="41" y="177.9" class="tk" text-anchor="end">39.5</text>
-<line x1="46" y1="207.7" x2="539" y2="207.7" class="g"/>
-<text x="41" y="210.2" class="tk" text-anchor="end">40.0</text>
-<line x1="46" y1="240.0" x2="539" y2="240.0" class="g"/>
-<text x="41" y="242.5" class="tk" text-anchor="end">40.5</text>
-<line x1="46.0" y1="14" x2="46.0" y2="240" class="g"/>
-<text x="73.1" y="251" class="tk" text-anchor="middle">2018</text>
-<line x1="100.7" y1="14" x2="100.7" y2="240" class="g"/>
-<text x="127.9" y="251" class="tk" text-anchor="middle">2019</text>
-<line x1="155.5" y1="14" x2="155.5" y2="240" class="g"/>
-<text x="182.8" y="251" class="tk" text-anchor="middle">2020</text>
-<line x1="210.4" y1="14" x2="210.4" y2="240" class="g"/>
-<text x="237.5" y="251" class="tk" text-anchor="middle">2021</text>
-<line x1="265.1" y1="14" x2="265.1" y2="240" class="g"/>
-<text x="292.3" y="251" class="tk" text-anchor="middle">2022</text>
-<line x1="319.9" y1="14" x2="319.9" y2="240" class="g"/>
-<text x="347.0" y="251" class="tk" text-anchor="middle">2023</text>
-<line x1="374.6" y1="14" x2="374.6" y2="240" class="g"/>
-<text x="401.9" y="251" class="tk" text-anchor="middle">2024</text>
-<line x1="429.5" y1="14" x2="429.5" y2="240" class="g"/>
-<text x="456.7" y="251" class="tk" text-anchor="middle">2025</text>
-<line x1="484.3" y1="14" x2="484.3" y2="240" class="g"/>
-<text x="511.4" y="251" class="tk" text-anchor="middle">2026</text>
-<line x1="539.0" y1="14" x2="539.0" y2="240" class="g"/>
-<rect x="46" y="14" width="493" height="226" fill="none" class="ax"/>
-<text x="292.5" y="268" class="al" text-anchor="middle">Year</text>
-<text transform="translate(12 127.0) rotate(-90)" class="al" text-anchor="middle">Depth to water below ground surface (ft) · shallower at top</text>
-<polyline class="ln" points="61.9,72.1 90.2,97.9 116.5,52.7 144.8,104.4 172.1,85.0 199.4,136.7 226.7,110.9 254.0,143.1 281.5,117.3 308.8,169.0 335.9,130.2 364.3,162.5 390.5,136.7 417.8,181.9 446.2,139.3 474.5,189.0 499.7,154.8 528.2,176.7"/>
-<circle cx="61.9" cy="72.1" r="1.9" class="pt"/>
-<circle cx="90.2" cy="97.9" r="1.9" class="pt"/>
-<circle cx="116.5" cy="52.7" r="1.9" class="pt"/>
-<circle cx="144.8" cy="104.4" r="1.9" class="pt"/>
-<circle cx="172.1" cy="85.0" r="1.9" class="pt"/>
-<circle cx="199.4" cy="136.7" r="1.9" class="pt"/>
-<circle cx="226.7" cy="110.9" r="1.9" class="pt"/>
-<circle cx="254.0" cy="143.1" r="1.9" class="pt"/>
-<circle cx="281.5" cy="117.3" r="1.9" class="pt"/>
-<circle cx="308.8" cy="169.0" r="1.9" class="pt"/>
-<circle cx="335.9" cy="130.2" r="1.9" class="pt"/>
-<circle cx="364.3" cy="162.5" r="1.9" class="pt"/>
-<circle cx="390.5" cy="136.7" r="1.9" class="pt"/>
-<circle cx="417.8" cy="181.9" r="1.9" class="pt"/>
-<circle cx="446.2" cy="139.3" r="1.9" class="pt"/>
-<circle cx="474.5" cy="189.0" r="1.9" class="pt"/>
-<circle cx="499.7" cy="154.8" r="1.9" class="pt"/>
-<circle cx="528.2" cy="176.7" r="4.2" class="cur"/>
+<div class="hydbox"><div class="hydhead"><h2>Depth to Water · 2018–2026</h2><span class="hydcap">Most recent: ________ ft on ___/___/______</span></div><svg class="hyd" viewBox="0 0 555 214" width="555pt" height="214pt" role="img" aria-label="Depth to water hydrograph">
+<rect x="46" y="14" width="493" height="166" fill="#fbfcfd" stroke="none"/>
+<line x1="46" y1="14" x2="539" y2="14" class="g"/>
+<text x="41" y="15.8" class="tk" text-anchor="end">37.0</text>
+<line x1="46" y1="37.7" x2="539" y2="37.7" class="g"/>
+<text x="41" y="39.6" class="tk" text-anchor="end">37.5</text>
+<line x1="46" y1="61.4" x2="539" y2="61.4" class="g"/>
+<text x="41" y="63.3" class="tk" text-anchor="end">38.0</text>
+<line x1="46" y1="85.2" x2="539" y2="85.2" class="g"/>
+<text x="41" y="87" class="tk" text-anchor="end">38.5</text>
+<line x1="46" y1="108.8" x2="539" y2="108.8" class="g"/>
+<text x="41" y="110.7" class="tk" text-anchor="end">39.0</text>
+<line x1="46" y1="132.6" x2="539" y2="132.6" class="g"/>
+<text x="41" y="134.4" class="tk" text-anchor="end">39.5</text>
+<line x1="46" y1="156.3" x2="539" y2="156.3" class="g"/>
+<text x="41" y="158.1" class="tk" text-anchor="end">40.0</text>
+<line x1="46" y1="180" x2="539" y2="180" class="g"/>
+<text x="41" y="181.8" class="tk" text-anchor="end">40.5</text>
+<line x1="46.0" y1="14" x2="46.0" y2="180" class="g"/>
+<text x="73.1" y="188.1" class="tk" text-anchor="middle">2018</text>
+<line x1="100.7" y1="14" x2="100.7" y2="180" class="g"/>
+<text x="127.9" y="188.1" class="tk" text-anchor="middle">2019</text>
+<line x1="155.5" y1="14" x2="155.5" y2="180" class="g"/>
+<text x="182.8" y="188.1" class="tk" text-anchor="middle">2020</text>
+<line x1="210.4" y1="14" x2="210.4" y2="180" class="g"/>
+<text x="237.5" y="188.1" class="tk" text-anchor="middle">2021</text>
+<line x1="265.1" y1="14" x2="265.1" y2="180" class="g"/>
+<text x="292.3" y="188.1" class="tk" text-anchor="middle">2022</text>
+<line x1="319.9" y1="14" x2="319.9" y2="180" class="g"/>
+<text x="347.0" y="188.1" class="tk" text-anchor="middle">2023</text>
+<line x1="374.6" y1="14" x2="374.6" y2="180" class="g"/>
+<text x="401.9" y="188.1" class="tk" text-anchor="middle">2024</text>
+<line x1="429.5" y1="14" x2="429.5" y2="180" class="g"/>
+<text x="456.7" y="188.1" class="tk" text-anchor="middle">2025</text>
+<line x1="484.3" y1="14" x2="484.3" y2="180" class="g"/>
+<text x="511.4" y="188.1" class="tk" text-anchor="middle">2026</text>
+<line x1="539.0" y1="14" x2="539.0" y2="180" class="g"/>
+<rect x="46" y="14" width="493" height="166" fill="none" class="ax"/>
+<text x="292.5" y="200.6" class="al" text-anchor="middle">Year</text>
+<text transform="translate(12 97) rotate(-90)" class="al" text-anchor="middle">Depth to water below ground surface (ft) · shallower at top</text>
+<polyline class="ln" points="61.9,56.7 90.2,75.6 116.5,42.4 144.8,80.4 172.1,66.2 199.4,104.1 226.7,85.2 254.0,108.8 281.5,89.9 308.8,127.8 335.9,99.4 364.3,123.1 390.5,104.1 417.8,137.3 446.2,106 474.5,142.5 499.7,117.4 528.2,133.5"/>
+<circle cx="61.9" cy="56.7" r="1.9" class="pt"/>
+<circle cx="90.2" cy="75.6" r="1.9" class="pt"/>
+<circle cx="116.5" cy="42.4" r="1.9" class="pt"/>
+<circle cx="144.8" cy="80.4" r="1.9" class="pt"/>
+<circle cx="172.1" cy="66.2" r="1.9" class="pt"/>
+<circle cx="199.4" cy="104.1" r="1.9" class="pt"/>
+<circle cx="226.7" cy="85.2" r="1.9" class="pt"/>
+<circle cx="254.0" cy="108.8" r="1.9" class="pt"/>
+<circle cx="281.5" cy="89.9" r="1.9" class="pt"/>
+<circle cx="308.8" cy="127.8" r="1.9" class="pt"/>
+<circle cx="335.9" cy="99.4" r="1.9" class="pt"/>
+<circle cx="364.3" cy="123.1" r="1.9" class="pt"/>
+<circle cx="390.5" cy="104.1" r="1.9" class="pt"/>
+<circle cx="417.8" cy="137.3" r="1.9" class="pt"/>
+<circle cx="446.2" cy="106" r="1.9" class="pt"/>
+<circle cx="474.5" cy="142.5" r="1.9" class="pt"/>
+<circle cx="499.7" cy="117.4" r="1.9" class="pt"/>
+<circle cx="528.2" cy="133.5" r="4.2" class="cur"/>
 </svg></div>
+<div class="tm"><div class="tt">Today's Measurement</div>
+<div class="ts">Your water level measured on this visit:</div>
+<div class="tm-line"><span>Date:</span><span>Depth to water:</span><span class="u">ft</span></div></div>
 <div class="tbl" style="grid-template-columns:0.6fr 0.95fr 1.85fr">
 <div class="th">Date</div>
 <div class="th fn-num">Depth to water below ground surface (ft)</div>
