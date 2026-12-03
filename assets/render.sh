@@ -62,6 +62,17 @@ fi
 
 cp "$TMP/full.pdf" "$ROOT/assets/lofi_mockup_p2.pdf"
 
+# A render that misses the webfonts still prints — in fallback faces, at a
+# different weight and width. Judge it by what landed in the file, not by exit
+# status. fonts.googleapis.com is a network fetch inside the print run.
+if command -v pdffonts >/dev/null 2>&1; then
+  FONTS="$(pdffonts "$ROOT/assets/lofi_mockup_p2.pdf" 2>/dev/null || true)"
+  for want in PublicSans Outfit; do
+    printf '%s' "$FONTS" | grep -qi "$want" \
+      || { echo "webfont $want missing from the render — Google Fonts did not load; rerun" >&2; exit 1; }
+  done
+fi
+
 for f in p1 p2; do
   want=$( [ "$f" = p1 ] && echo 1 || echo 2 )
   got="$(count_pages "$ROOT/assets/lofi_mockup_$f.pdf")"
