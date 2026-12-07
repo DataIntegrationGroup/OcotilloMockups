@@ -1927,7 +1927,7 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .hdr1 h1{font-family:var(--font-heading);font-size:15pt;font-weight:800;letter-spacing:-.01em}
 .hdr1 .date{font-size:8.5pt;color:var(--fn-muted);font-variant-numeric:tabular-nums}
 .top{display:grid;grid-template-columns:minmax(0,1fr) 104pt;column-gap:10pt}
-.top .fn-main{grid-column:1;display:flex;flex-direction:column;gap:4pt}
+.top .fn-main{grid-column:1;display:flex;flex-direction:column;gap:4pt;justify-content:space-between}
 .ident{display:grid;grid-template-columns:1fr 52pt;column-gap:8pt;align-items:start;padding-bottom:3pt;border-bottom:.75pt solid var(--fn-rule)}
 .ident-grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:8pt;row-gap:2pt}
 .ident .span3{grid-column:1 / -1}
@@ -2111,12 +2111,15 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
       note, “Normalize so that all heading are on one line, no wrapping,” is enforced in the stylesheet
       rather than patched cell by cell: every table header now carries
       <code>white-space:nowrap</code>, so a header that will not fit its column fails visibly in review
-      instead of quietly folding onto two lines. Page 2's <em>Depth to water below ground surface (ft)</em>
-      was the one folding; at 0.95 fr it cannot hold that phrase on one line, so the header reads
-      <em>Depth to water (ft)</em> — the chart subtitle directly above it still says below ground
-      surface, and the six values are untouched. Cost: the left column of page 1 now ends about 20 pt
-      above the photo column, the height its old pair row occupied. Left as white space, not filled —
-      a taller note box is the one thing Liz has asked for twice not to do.</li>
+      instead of quietly folding onto two lines. Page 2's <em>Depth to water below ground surface
+      (ft)</em> was the one folding, and the fix is its column, not its wording: the definition stays
+      whole and the column widens from 0.95 fr to 1.5 fr (date 0.55, level status 1.8), so the phrase
+      sits on one line, centred, with the six values untouched. Page 1's left column no longer ends
+      20 pt short of the tables either: <code>.top .fn-main</code> now runs
+      <code>justify-content:space-between</code>, so Point ID through MP Description share out the
+      height its old pair row used to occupy and the block ends flush at the LAST MEASUREMENTS band.
+      Spacing grows by about 4 pt a gap; no write-in box does — a taller note box is the one thing
+      Liz has asked for twice not to do.</li>
     <li><strong>Still open:</strong> in a batch with page 2 switched on, repeat the owner page
       after every well or once per packet.</li>
   </ul>
@@ -2246,9 +2249,9 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 <div class="tm"><div class="tm-head"><div class="tt">Today's Measurement</div><span class="tm-prev">Last recorded: 30.85 ft (03/11/2025)</span></div>
 <div class="ts">Your water level measured on this visit:</div>
 <div class="tm-line"><span class="d">Date:</span><span>Depth to water:</span><span class="u">ft</span></div></div>
-<div class="tbl" style="grid-template-columns:0.6fr 0.95fr 1.85fr">
+<div class="tbl" style="grid-template-columns:0.55fr 1.5fr 1.8fr">
 <div class="th">Date</div>
-<div class="th fn-num">Depth to water (ft)</div>
+<div class="th fn-num">Depth to water below ground surface (ft)</div>
 <div class="th end">Level Status</div>
 <div class="td">03/11/2025</div>
 <div class="td fn-num">30.85</div>
