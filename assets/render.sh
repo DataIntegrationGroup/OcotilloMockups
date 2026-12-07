@@ -80,3 +80,13 @@ for f in p1 p2; do
   printf 'wrote assets/lofi_mockup_%s.pdf  %s pages  %s bytes\n' \
     "$f" "$got" "$(wc -c < "$ROOT/assets/lofi_mockup_$f.pdf" | tr -d ' ')"
 done
+
+# The wells preview loads these PDFs in an iframe, and a PDF already in the
+# browser's cache survives a re-render. Stamp the preview's URL suffix with a
+# hash of what was just written, so the pane always asks for the new bytes.
+KEY="$(cat "$ROOT/assets/lofi_mockup_p1.pdf" "$ROOT/assets/lofi_mockup_p2.pdf" | shasum -a 1 | cut -c1-10)"
+PREVIEW="$ROOT/wells-pdf-preview-mockup.html"
+if [ -f "$PREVIEW" ] && grep -q '?v=' "$PREVIEW"; then
+  sed -i '' -E "s/\?v=[A-Za-z0-9._-]+/?v=$KEY/g" "$PREVIEW"
+  printf 'stamped wells-pdf-preview-mockup.html  ?v=%s\n' "$KEY"
+fi
