@@ -2018,7 +2018,18 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .ask .q{font-size:10pt;font-weight:700;margin-bottom:2pt}
 .emails{display:flex;justify-content:space-between;font-size:8.5pt;font-weight:700;color:var(--fn-accent);
  border-top:.5pt solid var(--divider);padding-top:5pt}
-    </style>
+    
+.eq{border-top:.75pt solid var(--fn-rule);border-left:.75pt solid var(--fn-rule)}
+.eq .it{display:grid;grid-template-columns:94pt minmax(0,1fr);column-gap:7pt;row-gap:.5pt;padding:2.2pt 4pt 2.2pt 6pt;border-bottom:.75pt solid var(--fn-rule);border-right:.75pt solid var(--fn-rule)}
+.eq .dn{font-weight:700;font-size:7.5pt;white-space:nowrap;align-self:baseline}
+.eq .ln{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8pt;font-size:7.4pt;min-width:0}
+.eq .ln.set{grid-column:2;gap:0 6.5pt;font-size:6.5pt}
+.eq .pr{display:inline-flex;align-items:baseline;gap:2.5pt}
+.eq .k{font-weight:700;font-size:6.5pt;letter-spacing:.05em;text-transform:uppercase;color:var(--fn-muted)}
+.eq .v{font-variant-numeric:tabular-nums}
+.eq .nt{color:var(--fn-muted);font-size:7pt}
+.eq .ln.set .nt{margin-left:auto}
+</style>
   </head>
 
   <body>
@@ -2163,28 +2174,9 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 </div>
 </div>
 <div class="sect"><div class="band">Installed Equipment</div>
-<div class="tbl" style="grid-template-columns:1.08fr 1.02fr 1.02fr 1.21fr 1.18fr 1.02fr .87fr">
-<div class="th">Equipment Type</div>
-<div class="th">Model</div>
-<div class="th">Serial No</div>
-<div class="th fn-num">Cable Length (ft)</div>
-<div class="th fn-num">Rec Interval (hr)</div>
-<div class="th">Installed</div>
-<div class="th end">Notes</div>
-<div class="td">Pressure Transducer</div>
-<div class="td">Level TROLL 400</div>
-<div class="td">812447</div>
-<div class="td fn-num">60</div>
-<div class="td fn-num">12</div>
-<div class="td">06/09/2022</div>
-<div class="td note end">Downloaded 10/21/2026; battery 88%</div>
-<div class="td">Barometric Logger</div>
-<div class="td">Barologger 5</div>
-<div class="td">2094117</div>
-<div class="td fn-num">3</div>
-<div class="td fn-num">12</div>
-<div class="td">06/09/2022</div>
-<div class="td note end"></div>
+<div class="eq">
+<div class="it"><span class="dn">Acoustic Sounder</span><div class="ln"><span class="pr"><span class="k">Model</span><span class="v">Wellntel Home Static North</span></span><span class="pr"><span class="k">Cable Length (ft)</span><span class="v">1.67</span></span><span class="pr"><span class="k">Rec Interval (hr)</span><span class="v">8</span></span><span class="pr"><span class="k">Installed</span><span class="v">06/10/2020</span></span></div><div class="ln set"><span class="pr"><span class="k">Min Sound Depth</span><span class="v">100</span></span><span class="pr"><span class="k">Start Frequency</span><span class="v">220</span></span><span class="pr"><span class="k">End Frequency</span><span class="v">300</span></span><span class="nt">Downloaded 10/21/2026</span></div></div>
+<div class="it"><span class="dn">Barometric Logger</span><div class="ln"><span class="pr"><span class="k">Model</span><span class="v">Barologger 5</span></span><span class="pr"><span class="k">Serial No</span><span class="v">2094117</span></span><span class="pr"><span class="k">Cable Length (ft)</span><span class="v">3</span></span><span class="pr"><span class="k">Rec Interval (hr)</span><span class="v">12</span></span><span class="pr"><span class="k">Installed</span><span class="v">06/09/2022</span></span></div></div>
 </div>
 </div>
 <div class="nm"><div class="band"><span>New Measurement</span><span class="band-prev">Previous DTW Below MP: 32.95 ft (03/11/2025)</span></div><div class="nmbox">
