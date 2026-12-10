@@ -1872,10 +1872,13 @@
   --fn-band: var(--brand-900);
   --fn-head: var(--brand-900);
   --fn-headrule: var(--primary-dark);
-  --fn-rule: var(--divider);
-  --fn-zebra: var(--muted);
-  --fn-amber: var(--sand);
-  --fn-green: color-mix(in srgb, var(--success) 14%, var(--paper));
+  /* Hairlines. A 0.5pt rule at the app's divider colour (#d6d3d1, 1.5:1 on
+     paper) disappears in a PDF viewer at fit-width and on some printers — read
+     as a missing row separator on Liz's 2026-11-30 pass. 46% of the ink colour
+     lands at 3.0:1 on white (WCAG 1.4.11 non-text contrast) and still reads as a
+     thin form rule, not a heavy grid. It also fixes dark mode, where --divider
+     and --paper are the same #3f3f46 and every rule vanished. */
+  --fn-rule: color-mix(in srgb, var(--foreground) 52%, var(--paper));
   --fn-write: color-mix(in srgb, var(--foreground) 7%, var(--paper));
   --fn-muted: var(--muted-foreground);
   --fn-accent: var(--primary-dark);
@@ -1898,24 +1901,24 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .kv{display:flex;align-items:baseline;min-height:11pt}
 .kv .v{flex:1}
 .band{background:var(--fn-band);color:var(--fn-onband);font-size:8pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2pt 5pt}
-.tbl{display:grid;border-left:.5pt solid var(--fn-rule);border-bottom:0}
+.tbl{display:grid;border-left:.75pt solid var(--fn-rule);border-top:.75pt solid var(--fn-rule)}
 .tbl .td{min-width:0}
 .logo,.qr{display:inline-block}
-.tbl>div{font-size:7.5pt;line-height:1.2;padding:2.5pt 4pt;border-right:.5pt solid var(--fn-rule);border-bottom:.5pt solid var(--fn-rule);
+.tbl>div{font-size:7.5pt;line-height:1.2;padding:2.5pt 4pt;border-right:.75pt solid var(--fn-rule);border-bottom:.75pt solid var(--fn-rule);
  font-variant-numeric:tabular-nums;min-height:13pt}
 .tbl .th{background:var(--fn-head);color:var(--fn-onband);font-size:7pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
- border-right-color:var(--fn-headrule);border-bottom-color:var(--fn-head);display:flex;align-items:flex-end}
+ border-right-color:var(--fn-headrule);border-bottom-color:var(--fn-rule);display:flex;align-items:flex-end;white-space:nowrap}
 .tbl .th.end{border-right-color:var(--fn-rule)}
 .tbl .th.fn-num{font-variant-numeric:tabular-nums;justify-content:center;text-align:center}
-.tbl .z{background:var(--fn-zebra)}
 .tbl .fn-num{font-variant-numeric:tabular-nums;text-align:center}
-.tbl .stat{background:var(--fn-amber)}
-/* cream 'water level not affected' cells: dark mode keeps the tint, darkens it */
-.dark .tbl .stat{background:color-mix(in srgb, var(--fn-amber) 22%, var(--paper))}
-.tbl .note{background:var(--fn-green)}
-.rule-area{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 11.5pt,var(--fn-rule) 11.5pt,var(--fn-rule) 12pt);
- line-height:12pt;font-size:8.5pt}
+/* Chrome print does not paint a repeating-gradient; tile one 12pt gradient instead */
+.rule-area{background-image:linear-gradient(to bottom,transparent 0,transparent 11.5pt,var(--fn-rule) 11.5pt,var(--fn-rule) 12pt);
+ background-size:100% 12pt;background-repeat:repeat-y;line-height:12pt;font-size:8.5pt}
+.rule-area.boxed{border:.75pt solid var(--fn-rule);border-radius:1.5pt;padding:0 3pt;background-size:100% 12pt;background-repeat:repeat-y;background-image:linear-gradient(to bottom,transparent 0,transparent 11.5pt,var(--fn-rule) 11.5pt,var(--fn-rule) 12pt)}
+/* Liz 2026-11-30 pass 4: plain box, no writing rules (Pre-Visit Notes, Location Notes, Notes) */
+.rule-area.plain{background-image:none}
 .ruled-field{display:grid;grid-template-columns:74pt 1fr;align-items:start}
+.ruled-field.notes-row{grid-template-columns:34pt 1fr}
 .ruled-field>.k{line-height:12pt}
 .rf-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8pt;align-items:start}
 
@@ -1924,13 +1927,13 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .hdr1 h1{font-family:var(--font-heading);font-size:15pt;font-weight:800;letter-spacing:-.01em}
 .hdr1 .date{font-size:8.5pt;color:var(--fn-muted);font-variant-numeric:tabular-nums}
 .top{display:grid;grid-template-columns:minmax(0,1fr) 104pt;column-gap:10pt}
-.top .fn-main{grid-column:1;display:flex;flex-direction:column;gap:4pt}
-.ident{display:grid;grid-template-columns:1fr 52pt;column-gap:8pt;align-items:start;padding-bottom:3pt;border-bottom:.5pt solid var(--fn-rule)}
+.top .fn-main{grid-column:1;display:flex;flex-direction:column;gap:4pt;justify-content:space-between}
+.ident{display:grid;grid-template-columns:1fr 52pt;column-gap:8pt;align-items:start;padding-bottom:3pt;border-bottom:.75pt solid var(--fn-rule)}
 .ident-grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:8pt;row-gap:2pt}
 .ident .span3{grid-column:1 / -1}
 .ident .span2{grid-column:span 2}
 .idqr{width:52pt;height:52pt;justify-self:end;shape-rendering:crispEdges}
-.contacts{display:grid;grid-template-columns:repeat(2,1fr);column-gap:8pt;padding-bottom:3pt;border-bottom:.5pt solid var(--fn-rule)}
+.contacts{display:grid;grid-template-columns:repeat(2,1fr);column-gap:8pt;padding-bottom:3pt;border-bottom:.75pt solid var(--fn-rule)}
 .contacts .ct{display:flex;flex-direction:column;gap:1pt}
 .contacts .kv .v{overflow-wrap:normal;word-break:normal;hyphens:manual}
 .contacts .ch{font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fn-muted);margin-bottom:1pt}
@@ -1945,23 +1948,25 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .tbl.lm .td{padding-top:3pt;padding-bottom:3pt}
 .tbl.lm .td.note{font-size:8pt;text-align:left}
 .nm{flex:1;display:flex;flex-direction:column}
-.nmbox{flex:1;display:flex;flex-direction:column;gap:4pt;border:1pt solid var(--fn-band);border-top:0;padding:4pt 6pt 16pt}
+.nmbox{flex:1 1 auto;display:flex;flex-direction:column;gap:4pt;border:1pt solid var(--fn-band);border-top:0;padding:4pt 6pt 8pt}
 .nm>.band{display:flex;justify-content:space-between;align-items:baseline;gap:8pt}
+.nm-notes{flex:1 1 auto;align-items:stretch;min-height:24pt}
 .nm .band-prev{color:var(--fn-onband);font-size:8pt;font-weight:600;letter-spacing:0;text-transform:none;text-align:right;font-variant-numeric:tabular-nums}
 .wf{display:flex;flex-direction:column;gap:1.5pt}
 .wf.inl{flex-direction:row;align-items:flex-end;gap:4pt}
 .wf.inl .wbox{flex:1}
 .wf .k{font-size:7.5pt}
-.wbox{background:none;border:0;border-bottom:.5pt solid var(--fn-rule);height:17pt}
-.wbox.tall{height:38pt;background:none;border:0;border-bottom:.5pt solid var(--fn-rule)}
+.wbox{background:none;border:0;border-bottom:.75pt solid var(--fn-rule);height:17pt}
+.wbox.tall{height:38pt;background:none;border:0;border-bottom:.75pt solid var(--fn-rule)}
 .wbox.notes{height:72pt}
-.wbox.line{height:12pt;background:none;border:0;border-bottom:.5pt solid var(--fn-rule)}
+.wbox.line{height:12pt;background:none;border:0;border-bottom:.75pt solid var(--fn-rule)}
+.wbox.line.bare{border-bottom:0}
 .wrow{display:grid;grid-template-columns:repeat(3,1fr);column-gap:8pt}
-.mgrid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto;grid-auto-rows:1fr;border-left:.5pt solid #d6d6d6}
-.mgrid>div{border-right:.5pt solid #d6d6d6;border-bottom:.5pt solid var(--fn-rule);font-size:7.5pt;padding:2pt 4pt;display:flex;align-items:center}
+.mgrid{flex:0 0 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto;grid-auto-rows:18pt;border-left:.75pt solid var(--fn-rule)}
+.mgrid>div{border-right:.75pt solid var(--fn-rule);border-bottom:.75pt solid var(--fn-rule);font-size:7.5pt;padding:2pt 4pt;display:flex;align-items:center}
 .mgrid .th{background:var(--fn-head);color:var(--fn-onband);font-size:7pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;justify-content:center;border-right-color:var(--fn-headrule);border-bottom-color:var(--fn-rule);min-height:13pt}
 .mgrid .th.end{border-right-color:var(--fn-rule)}
-.mgrid .rl{font-weight:700;background:var(--fn-zebra)}
+.mgrid .rl{font-weight:700}
 .mgrid .w{background:none}
 
 /* page 2 */
@@ -1977,8 +1982,9 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .dark .fn-info{background:color-mix(in srgb, var(--fn-accent) 16%, var(--paper))}
 .dark .fn-info .k{color:color-mix(in srgb, var(--fn-accent) 40%, #fff)}
 .fn-info .v{font-size:10pt}
-.hydbox{border:.5pt solid var(--fn-rule);display:flex;flex-direction:column}
-.hydbox h2{font-family:var(--font-heading);font-size:9.5pt;font-weight:700;padding:5pt 8pt 2pt;color:var(--fn-ink)}
+.hydbox{border:.75pt solid var(--fn-rule);display:flex;flex-direction:column}
+.hydhead{display:flex;justify-content:space-between;align-items:baseline;gap:12pt;padding:5pt 8pt 2pt}
+.hydbox h2{font-family:var(--font-heading);font-size:9.5pt;font-weight:700;padding:0;color:var(--fn-ink)}
 .hyd{display:block;margin:0 auto}
 .hyd .g{stroke:var(--divider);stroke-width:.5}
 .hyd .ax{stroke:var(--fn-muted);stroke-width:.75}
@@ -1986,9 +1992,24 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .hyd .al{font-size:7.5px;fill:var(--fn-ink);font-weight:700;font-family:inherit}
 .hyd .ln{fill:none;stroke:var(--fn-accent);stroke-width:1.25;stroke-linejoin:round}
 .hyd .pt{fill:var(--paper);stroke:var(--fn-accent);stroke-width:1}
+.tblnote{margin-top:6pt;font-size:7.6pt;line-height:1.35;color:var(--fn-muted)}
 .hyd .cur{fill:var(--destructive);stroke:var(--paper);stroke-width:1.2}
 .hyd .cl{font-size:7.5px;fill:var(--destructive);font-weight:700;font-family:inherit}
-.foot{margin-top:auto;border-top:.5pt solid var(--fn-rule);padding-top:8pt;display:flex;flex-direction:column;gap:6pt}
+/* Today's Measurement — the owner page's write-in box, verbatim from the
+   original mockup (navy box, one continuous write line, ft at the right). */
+.tm{border:1pt solid var(--fn-accent);border-radius:2pt;padding:4pt 8pt 5pt;
+ background:color-mix(in srgb, var(--fn-accent) 7%, var(--paper))}
+.dark .tm{background:color-mix(in srgb, var(--fn-accent) 14%, var(--paper))}
+.tm .tt{font-family:var(--font-heading);font-size:9.5pt;font-weight:700;color:var(--fn-accent)}
+.tm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12pt}
+.tm-prev{font-size:8pt;font-weight:600;color:var(--fn-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tm .ts{font-size:8pt;color:var(--fn-muted);margin-top:.5pt}
+.tm-line{display:flex;align-items:flex-end;gap:20pt;height:16pt;margin-top:3pt;
+ border-bottom:.75pt solid var(--fn-accent)}
+.tm-line span{font-size:8pt;color:var(--fn-muted);padding-bottom:1.5pt}
+.tm-line .d{flex:0 0 50%}
+.tm-line .u{margin-left:auto}
+.foot{margin-top:auto;border-top:.75pt solid var(--fn-rule);padding-top:8pt;display:flex;flex-direction:column;gap:6pt}
 .foot .r1{display:flex;justify-content:space-between;align-items:flex-start}
 .qrblk{display:flex;flex-direction:column;gap:3pt}
 .qrblk .url{font-size:7.5pt;color:var(--fn-accent)}
@@ -1997,7 +2018,18 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 .ask .q{font-size:10pt;font-weight:700;margin-bottom:2pt}
 .emails{display:flex;justify-content:space-between;font-size:8.5pt;font-weight:700;color:var(--fn-accent);
  border-top:.5pt solid var(--divider);padding-top:5pt}
-    </style>
+    
+.eq{border-top:.75pt solid var(--fn-rule);border-left:.75pt solid var(--fn-rule)}
+.eq .it{display:grid;grid-template-columns:94pt minmax(0,1fr);column-gap:7pt;row-gap:.5pt;padding:2.2pt 4pt 2.2pt 6pt;border-bottom:.75pt solid var(--fn-rule);border-right:.75pt solid var(--fn-rule)}
+.eq .dn{font-weight:700;font-size:7.5pt;white-space:nowrap;align-self:baseline}
+.eq .ln{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8pt;font-size:7.4pt;min-width:0}
+.eq .ln.set{grid-column:2;gap:0 6.5pt;font-size:6.5pt}
+.eq .pr{display:inline-flex;align-items:baseline;gap:2.5pt}
+.eq .k{font-weight:700;font-size:6.5pt;letter-spacing:.05em;text-transform:uppercase;color:var(--fn-muted)}
+.eq .v{font-variant-numeric:tabular-nums}
+.eq .nt{color:var(--fn-muted);font-size:7pt}
+.eq .ln.set .nt{margin-left:auto}
+</style>
   </head>
 
   <body>
@@ -2028,6 +2060,77 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
       Ethan Mamer, 04/14 <em>Jordan Tate</em> — a fabricated stand-in for the app's JT); the note
       areas stay compact on purpose, because Liz wants everything compressed onto the one page
       rather than taller note boxes.</li>
+    <li><strong>Rob, 2026-11-30 (pass 5):</strong> the New Measurement grid drops <em>Tape Correction</em>,
+      <em>WL Below MP</em> and <em>MP Correction</em> — five rows remain, Time through DTW BGS — and the
+      freed height goes to the <em>Notes</em> box, which is now the one expanding field in that block.
+      Date and Staff sit above a single continuous rule instead of two broken segments.
+      Page 1 also drops the <em>Well Depth (ft)</em> / <em>MP Height (ft)</em> pair, so MP Description
+      runs straight into Last Measurements; both values now appear only on page 2's info band.
+      Page 2 carries <em>Today's Measurement</em> between the hydrograph and the measurement table,
+      copied from the original owner page — navy box, “Your water level measured on this visit:”,
+      one continuous Date / Depth to water rule with <em>ft</em> at the right. The room comes out of
+      the hydrograph, which is shortened to 166 pt of plot from 226 (Liz: it can shrink to accommodate it).
+      The grid rows sit on 15.75 pt (21 px) instead of 16 pt, so every rule lands on a whole pixel and
+      they all print at one weight.</li>
+    <li><strong>Rob, 2026-11-30 (pass 6) — most recent reading:</strong> the chart header no
+      longer carries <em>Most recent: ____ ft on __/__/____</em>. Liz asked for that field to go on
+      the understanding that <em>Today's Measurement</em> already held it; it did not, and the blank
+      would never be filled on a generated sheet. The reading therefore moves, it is not dropped:
+      the box's title row now carries <em>Last recorded: 39.52 ft (10/21/2026)</em>, right-aligned and
+      muted, on the same pattern as page 1's <em>Previous DTW Below MP: 41.62 ft (10/21/2026)</em>.
+      It costs no height, and it still labels the chart's last point from directly below. Look at
+      it before treating the move as settled.</li>
+    <li><strong>Rob, 2026-12-01 (pass 7) — Liz on the printed sheet:</strong> the <em>Well Depth (ft)</em> /
+      <em>MP Height (ft)</em> pair returns to page 1 under MP Description as label and value with no
+      writing rule: pass 5 read “remove the lines” as “remove the fields”, and she meant the rule only.
+      Installed Equipment gives Cable Length and Rec Interval the width their headers need — 1.08 / 1.02 /
+      1.02 / 1.21 / 1.18 / 1.02 / .87 fr — so no header wraps, while row text still wraps.
+      The continuous rule under Date and Staff is gone, leaving one gap above the M grid. Page 2's
+      contact block reads <em>Measured by</em>, not <em>Field staff</em>. Every column fill is gone, on
+      both pages: no cream on Level Status, no green on Site Notes or Notes, and no zebra banding on
+      alternating rows (Rob, 12/01: “all white”). Cells are plain, so the header bands are the only
+      colour left in a table and the rules carry the rows alone — deepened to 52% ink, #828690,
+      3.6:1 on white, from 46% and 3.0:1. The chart header still
+      carries no “Most recent” line (pass 6), and the <em>Last recorded</em> reading in Today's
+      Measurement stands.</li>
+    <li><strong>Rob + Liz, 2026-12-01 (pass 8) — straight off the pass-7 print:</strong> Date and Staff
+      become single-line fields: the label sits beside its write-in space instead of above it, and the
+      empty field line between them and the M grid is gone. The grid takes that height — rows go from
+      15.75 pt to 18 pt — so the block's bottom edge does not move. The hydrograph's axis name moves
+      from the rotated left margin to the top of the plot (<em>Depth to water below ground surface (ft)
+      · shallower at top</em>), leaving the left column to the tick values. The x axis stops at the month of
+      the visit — December 2026 — so the newest reading (10/21/2026) sits two months back and ~11 pt of
+      empty plot stays to its right for the visit's reading to be pencilled in. The red dot on that last
+      reading is gone; it keeps a normal dot. Today's Measurement gives
+      <em>Date</em> half the write line, so Depth to water moves right (Liz: “shift DTW to make room for
+      date”). Photo captions carry their file names until Liz supplies real captions (Liz: “file name for
+      now - caption eventually”).</li>
+    <li><strong>Rob, 2026-12-01 (pass 9) — the chart becomes the contract:</strong> Liz settled the
+      hydrograph question: the owner page shows <em>field readings only</em> — one dot per visit by a
+      person, no logger trace, no line between visits. So this chart now carries WL-0217's six real
+      tape readings from the staging API (30.24, 31.36, 29.92, 29.47, 30.22, 30.85 ft, 2021-03-04 to
+      2025-03-11), the polyline is gone, and the plot runs 2021 to 2027 with the visit year (2026) in
+      frame, 28.5-32.0 ft in half-foot steps. Both tables and both previous / last-recorded strings
+      now carry the same six readings (page 1 in ft below MP = +2.10), replacing invented values that
+      disagreed with the API by 7.6-11.7 ft. The gap between the last dot and the visit is the point:
+      the sheet shows how long since anyone read the well.</li>
+    <li><strong>Liz, 2026-12-01 (pass 10) — two notes off her annotated print:</strong>
+      <em>Well Depth (ft)</em> / <em>MP Height (ft)</em> leave their own row under MP Description and
+      join the identity block as a fourth line under Longitude / Latitude, label and value with no
+      rule (her note: “Move to top section under long/lat”). Nothing is duplicated — that pair is the
+      only place page 1 states either number, and page 2's info band already carried both. Her second
+      note, “Normalize so that all heading are on one line, no wrapping,” is enforced in the stylesheet
+      rather than patched cell by cell: every table header now carries
+      <code>white-space:nowrap</code>, so a header that will not fit its column fails visibly in review
+      instead of quietly folding onto two lines. Page 2's <em>Depth to water below ground surface
+      (ft)</em> was the one folding, and the fix is its column, not its wording: the definition stays
+      whole and the column widens from 0.95 fr to 1.5 fr (date 0.55, level status 1.8), so the phrase
+      sits on one line, centred, with the six values untouched. Page 1's left column no longer ends
+      20 pt short of the tables either: <code>.top .fn-main</code> now runs
+      <code>justify-content:space-between</code>, so Point ID through MP Description share out the
+      height its old pair row used to occupy and the block ends flush at the LAST MEASUREMENTS band.
+      Spacing grows by about 4 pt a gap; no write-in box does — a taller note box is the one thing
+      Liz has asked for twice not to do.</li>
     <li><strong>Still open:</strong> in a batch with page 2 switched on, repeat the owner page
       after every well or once per packet.</li>
   </ul>
@@ -2035,20 +2138,19 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 <section class="sheet p1" aria-label="Page 1 Field Compilation Notes">
 <header class="hdr1"><h1>Field Compilation Notes</h1><span class="date">Printed 11/16/2026</span></header>
 <div class="top"><div class="fn-main">
-<div class="ident"><div class="ident-grid"><div class="kv"><span class="k">Point ID</span><span class="v">WL-0217</span></div><div class="kv"><span class="k">Easting</span><span class="v">721486</span></div><div class="kv"><span class="k">Northing</span><span class="v">3798214</span></div>
-<div class="kv span3"><span class="k">Site Name</span><span class="v">Mesa Redonda Ranch Well 2</span></div>
-<div class="kv"><span class="k">Elevation (ft)</span><span class="v">6,948</span></div><div class="kv"><span class="k">Longitude</span><span class="v">-102.59333</span></div><div class="kv"><span class="k">Latitude</span><span class="v">34.30155</span></div></div><svg class="idqr" viewBox="0 0 39 39" width="37mm" height="37mm" role="img" aria-label="QR code linking to Google Maps at 34.30155, -102.59333" shape-rendering="crispEdges"><rect width="39" height="39" fill="#fff"/><path fill="#111" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM31 1h1v1h-1zM32 1h1v1h-1zM33 1h1v1h-1zM34 1h1v1h-1zM35 1h1v1h-1zM36 1h1v1h-1zM37 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM31 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM35 3h1v1h-1zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM31 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM33 5h1v1h-1zM34 5h1v1h-1zM35 5h1v1h-1zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM35 7h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM27 8h1v1h-1zM29 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM33 9h1v1h-1zM34 9h1v1h-1zM35 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM36 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM33 11h1v1h-1zM36 11h1v1h-1zM37 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM37 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM37 13h1v1h-1zM3 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM36 15h1v1h-1zM37 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM36 16h1v1h-1zM37 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM37 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM36 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM36 19h1v1h-1zM37 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM37 20h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM34 22h1v1h-1zM36 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM37 23h1v1h-1zM3 24h1v1h-1zM5 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM36 24h1v1h-1zM37 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM37 25h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM30 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM36 27h1v1h-1zM37 27h1v1h-1zM1 28h1v1h-1zM3 28h1v1h-1zM5 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM1 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM35 29h1v1h-1zM37 29h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM36 30h1v1h-1zM1 31h1v1h-1zM2 31h1v1h-1zM3 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM7 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM37 31h1v1h-1zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM29 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM1 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM5 33h1v1h-1zM7 33h1v1h-1zM9 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM26 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM37 33h1v1h-1zM1 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM7 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM35 34h1v1h-1zM37 34h1v1h-1zM1 35h1v1h-1zM3 35h1v1h-1zM4 35h1v1h-1zM5 35h1v1h-1zM7 35h1v1h-1zM9 35h1v1h-1zM10 35h1v1h-1zM11 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM19 35h1v1h-1zM21 35h1v1h-1zM26 35h1v1h-1zM29 35h1v1h-1zM36 35h1v1h-1zM37 35h1v1h-1zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM22 36h1v1h-1zM23 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM37 36h1v1h-1zM1 37h1v1h-1zM2 37h1v1h-1zM3 37h1v1h-1zM4 37h1v1h-1zM5 37h1v1h-1zM6 37h1v1h-1zM7 37h1v1h-1zM9 37h1v1h-1zM11 37h1v1h-1zM12 37h1v1h-1zM13 37h1v1h-1zM18 37h1v1h-1zM23 37h1v1h-1zM25 37h1v1h-1zM26 37h1v1h-1zM27 37h1v1h-1zM28 37h1v1h-1zM30 37h1v1h-1zM31 37h1v1h-1zM33 37h1v1h-1zM35 37h1v1h-1zM36 37h1v1h-1zM37 37h1v1h-1z"/></svg></div>
+<div class="ident"><div class="ident-grid"><div class="kv"><span class="k">Point ID</span><span class="v">WL-0217</span></div><div class="kv span2"><span class="k">Site Name</span><span class="v">Mesa Redonda Ranch Well 2</span></div>
+<div class="kv"><span class="k">Easting</span><span class="v">721486</span></div><div class="kv"><span class="k">Northing</span><span class="v">3798214</span></div>
+<div class="kv"><span class="k">Elevation (ft)</span><span class="v">6,948</span></div><div class="kv"><span class="k">Longitude</span><span class="v">-102.59333</span></div><div class="kv"><span class="k">Latitude</span><span class="v">34.30155</span></div><div class="kv" aria-hidden="true"></div><div class="kv"><span class="k">Well Depth (ft)</span><span class="v">312.00</span></div><div class="kv"><span class="k">MP Height (ft)</span><span class="v">2.10</span></div></div><svg class="idqr" viewBox="0 0 39 39" width="37mm" height="37mm" role="img" aria-label="QR code linking to Google Maps at 34.30155, -102.59333" shape-rendering="crispEdges"><rect width="39" height="39" fill="#fff"/><path fill="#111" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM31 1h1v1h-1zM32 1h1v1h-1zM33 1h1v1h-1zM34 1h1v1h-1zM35 1h1v1h-1zM36 1h1v1h-1zM37 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM31 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM35 3h1v1h-1zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM31 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM33 5h1v1h-1zM34 5h1v1h-1zM35 5h1v1h-1zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM35 7h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM27 8h1v1h-1zM29 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM33 9h1v1h-1zM34 9h1v1h-1zM35 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM30 10h1v1h-1zM36 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM33 11h1v1h-1zM36 11h1v1h-1zM37 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM37 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM35 13h1v1h-1zM36 13h1v1h-1zM37 13h1v1h-1zM3 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM36 15h1v1h-1zM37 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM24 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM36 16h1v1h-1zM37 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM31 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM37 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM36 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM36 19h1v1h-1zM37 19h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM37 20h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM29 22h1v1h-1zM30 22h1v1h-1zM34 22h1v1h-1zM36 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM37 23h1v1h-1zM3 24h1v1h-1zM5 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM36 24h1v1h-1zM37 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM37 25h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM6 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM30 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM36 27h1v1h-1zM37 27h1v1h-1zM1 28h1v1h-1zM3 28h1v1h-1zM5 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM1 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM35 29h1v1h-1zM37 29h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM36 30h1v1h-1zM1 31h1v1h-1zM2 31h1v1h-1zM3 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM7 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM37 31h1v1h-1zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM29 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM1 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM5 33h1v1h-1zM7 33h1v1h-1zM9 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM26 33h1v1h-1zM28 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM37 33h1v1h-1zM1 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM7 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM35 34h1v1h-1zM37 34h1v1h-1zM1 35h1v1h-1zM3 35h1v1h-1zM4 35h1v1h-1zM5 35h1v1h-1zM7 35h1v1h-1zM9 35h1v1h-1zM10 35h1v1h-1zM11 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM19 35h1v1h-1zM21 35h1v1h-1zM26 35h1v1h-1zM29 35h1v1h-1zM36 35h1v1h-1zM37 35h1v1h-1zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM22 36h1v1h-1zM23 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM37 36h1v1h-1zM1 37h1v1h-1zM2 37h1v1h-1zM3 37h1v1h-1zM4 37h1v1h-1zM5 37h1v1h-1zM6 37h1v1h-1zM7 37h1v1h-1zM9 37h1v1h-1zM11 37h1v1h-1zM12 37h1v1h-1zM13 37h1v1h-1zM18 37h1v1h-1zM23 37h1v1h-1zM25 37h1v1h-1zM26 37h1v1h-1zM27 37h1v1h-1zM28 37h1v1h-1zM30 37h1v1h-1zM31 37h1v1h-1zM33 37h1v1h-1zM35 37h1v1h-1zM36 37h1v1h-1zM37 37h1v1h-1z"/></svg></div>
 <div class="contacts"><div class="ct"><div class="ch">Primary Contact</div><div class="kv"><span class="k">Name</span><span class="v">Dolores Baca</span></div><div class="kv"><span class="k">Role / Relationship</span><span class="v">Owner</span></div><div class="kv"><span class="k">Phone</span><span class="v">(575) 555-0123</span></div><div class="kv"><span class="k">Mobile</span><span class="v">(575) 555-0187</span></div></div><div class="ct"><div class="ch">Secondary Contact</div><div class="kv"><span class="k">Name</span><span class="v"></span></div><div class="kv"><span class="k">Role / Relationship</span><span class="v"></span></div><div class="kv"><span class="k">Phone</span><span class="v"></span></div></div></div>
-<div class="ruled-field"><span class="k">Pre-Visit Notes</span><div class="rule-area" style="min-height:36pt"></div></div>
-<div class="ruled-field"><span class="k">Location Notes</span><div class="rule-area" style="min-height:36pt">Well is inside a fenced enclosure 40 ft west of the stock tank: 6-in steel casing with locking cap, solar panel on the north side. Ranch dogs loose near the house; stay in the truck until someone comes out.</div></div>
-<div class="ruled-field"><span class="k">Directions</span><div class="rule-area" style="min-height:36pt">From Quemado, west on US-60 for 6.2 mi, left (south) on CR B-021. Continue 3.8 mi on graded dirt to the cattle guard, then right at the green ranch gate (chained, not locked). Two-track 0.6 mi to the windmill; high clearance after rain.</div></div>
-<div class="ruled-field"><span class="k">MP Description</span><div class="rule-area" style="min-height:18pt">Top of PVC sounding tube, north side of 6-in steel casing, notched. Previous MP was top of casing (2.45 ft) before the tube was installed 06/09/2022.</div></div>
-<div class="rf-pair"><div class="ruled-field"><span class="k">Well Depth (ft)</span><div class="rule-area" style="min-height:12pt">312.00</div></div><div class="ruled-field"><span class="k">MP Height (ft)</span><div class="rule-area" style="min-height:12pt">2.10</div></div></div>
+<div class="ruled-field"><span class="k">Pre-Visit Notes</span><div class="rule-area boxed plain" style="min-height:36pt"></div></div>
+<div class="ruled-field"><span class="k">Location Notes</span><div class="rule-area plain" style="min-height:36pt">Well is inside a fenced enclosure 40 ft west of the stock tank: 6-in steel casing with locking cap, solar panel on the north side. Ranch dogs loose near the house; stay in the truck until someone comes out.</div></div>
+<div class="ruled-field"><span class="k">Directions</span><div class="rule-area plain" style="min-height:36pt">From Quemado, west on US-60 for 6.2 mi, left (south) on CR B-021. Continue 3.8 mi on graded dirt to the cattle guard, then right at the green ranch gate (chained, not locked). Two-track 0.6 mi to the windmill; high clearance after rain.</div></div>
+<div class="ruled-field"><span class="k">MP Description</span><div class="rule-area plain" style="min-height:18pt">Top of PVC sounding tube, north side of 6-in steel casing, notched. Previous MP was top of casing (2.45 ft) before the tube was installed 06/09/2022.</div></div>
 </div><div class="photos">
-<div class="photo"><div class="frame"></div><div class="cap" title="WL0217_1.jpg">well casing, MP notch</div></div>
-<div class="photo"><div class="frame"></div><div class="cap" title="WL0217_2.jpg">enclosure from gate</div></div>
-<div class="photo"><div class="frame"></div><div class="cap" title="WL0217_3.jpg">ranch gate on CR B-021</div></div>
-<div class="stackcap">Top 3 photos shown</div></div></div>
+<div class="photo"><div class="frame"></div><div class="cap" title="WL0217_1.jpg">WL0217_1.jpg</div></div>
+<div class="photo"><div class="frame"></div><div class="cap" title="WL0217_2.jpg">WL0217_2.jpg</div></div>
+<div class="photo"><div class="frame"></div><div class="cap" title="WL0217_3.jpg">WL0217_3.jpg</div></div>
+<div class="stackcap">Most recently updated photos</div></div></div>
 <div class="sect"><div class="band">Last Measurements</div>
 <div class="tbl lm" style="grid-template-columns:0.9fr 1.1fr 0.8fr 0.9fr 0.7fr 2.4fr">
 <div class="th">Date</div>
@@ -2057,50 +2159,31 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 <div class="th">Level Status</div>
 <div class="th">Staff</div>
 <div class="th end">Site Notes</div>
-<div class="td">10/21/2026</div>
-<div class="td fn-num">41.62</div>
-<div class="td">Electric tape</div>
-<div class="td stat">Water level not affected</div>
+<div class="td">03/11/2025</div>
+<div class="td fn-num">32.95</div>
+<div class="td">Steel tape</div>
+<div class="td">Water level not affected</div>
 <div class="td">Ethan Mamer</div>
-<div class="td note end">Casing cap replaced 10/21; gate chain repaired.</div>
-<div class="td z">04/14/2026</div>
-<div class="td z fn-num">41.28</div>
-<div class="td z">Steel tape</div>
-<div class="td z stat">Water level not affected</div>
-<div class="td z">Jordan Tate</div>
-<div class="td z note end"></div>
+<div class="td note end">Casing cap replaced 03/11; gate chain repaired.</div>
+<div class="td">11/28/2023</div>
+<div class="td fn-num">32.32</div>
+<div class="td">Steel tape</div>
+<div class="td">Water level not affected</div>
+<div class="td">Jordan Tate</div>
+<div class="td note end"></div></div>
 </div>
 </div>
 <div class="sect"><div class="band">Installed Equipment</div>
-<div class="tbl" style="grid-template-columns:repeat(7,1fr)">
-<div class="th">Equipment Type</div>
-<div class="th">Model</div>
-<div class="th">Serial No</div>
-<div class="th fn-num">Cable Length (ft)</div>
-<div class="th fn-num">Rec Interval (hr)</div>
-<div class="th">Installed</div>
-<div class="th end">Notes</div>
-<div class="td">Pressure Transducer</div>
-<div class="td">Level TROLL 400</div>
-<div class="td">812447</div>
-<div class="td fn-num">60</div>
-<div class="td fn-num">12</div>
-<div class="td">06/09/2022</div>
-<div class="td note end">Downloaded 10/21/2026; battery 88%</div>
-<div class="td z">Barometric Logger</div>
-<div class="td z">Barologger 5</div>
-<div class="td z">2094117</div>
-<div class="td z fn-num">3</div>
-<div class="td z fn-num">12</div>
-<div class="td z">06/09/2022</div>
-<div class="td z note end"></div>
+<div class="eq">
+<div class="it"><span class="dn">Acoustic Sounder</span><div class="ln"><span class="pr"><span class="k">Model</span><span class="v">Wellntel Home Static North</span></span><span class="pr"><span class="k">Cable Length (ft)</span><span class="v">1.67</span></span><span class="pr"><span class="k">Rec Interval (hr)</span><span class="v">8</span></span><span class="pr"><span class="k">Installed</span><span class="v">06/10/2020</span></span></div><div class="ln set"><span class="pr"><span class="k">Min Sound Depth</span><span class="v">100</span></span><span class="pr"><span class="k">Start Frequency</span><span class="v">220</span></span><span class="pr"><span class="k">End Frequency</span><span class="v">300</span></span><span class="nt">Downloaded 10/21/2026</span></div></div>
+<div class="it"><span class="dn">Barometric Logger</span><div class="ln"><span class="pr"><span class="k">Model</span><span class="v">Barologger 5</span></span><span class="pr"><span class="k">Serial No</span><span class="v">2094117</span></span><span class="pr"><span class="k">Cable Length (ft)</span><span class="v">3</span></span><span class="pr"><span class="k">Rec Interval (hr)</span><span class="v">12</span></span><span class="pr"><span class="k">Installed</span><span class="v">06/09/2022</span></span></div></div>
 </div>
 </div>
-<div class="nm"><div class="band"><span>New Measurement</span><span class="band-prev">Previous DTW Below MP: 41.62 ft (10/21/2026)</span></div><div class="nmbox">
-<div class="wrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="wf"><span class="k">Date (MM/DD/YYYY)</span><div class="wbox line"></div></div><div class="wf"><span class="k">Staff</span><div class="wbox line"></div></div></div>
-<div class="mgrid"><div class="th"></div><div class="th">M1</div><div class="th">M2</div><div class="th">M3</div><div class="th">M4</div><div class="th end">M5</div><div class="rl">Hold (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Cut (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Tape Correction (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">WL Below MP (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">MP Correction (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">DTW Below MP (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">DTW BGS (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Time (24 h)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div></div>
+<div class="nm"><div class="band"><span>New Measurement</span><span class="band-prev">Previous DTW Below MP: 32.95 ft (03/11/2025)</span></div><div class="nmbox">
+<div class="wrow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div class="wf inl"><span class="k">Date (MM/DD/YYYY)</span><div class="wbox line bare"></div></div><div class="wf inl"><span class="k">Staff</span><div class="wbox line bare"></div></div></div>
+<div class="mgrid"><div class="th"></div><div class="th">M1</div><div class="th">M2</div><div class="th">M3</div><div class="th">M4</div><div class="th end">M5</div><div class="rl">Time (24 h)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Hold (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">Cut (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">DTW Below MP (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="rl">DTW BGS (ft)</div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div></div>
 <div class="wrow" style="grid-template-columns:1fr 1fr"><div class="wf inl"><span class="k">Method</span><div class="wbox line"></div></div><div class="wf inl"><span class="k">Level Status</span><div class="wbox line"></div></div></div>
-<div class="ruled-field"><span class="k">General Notes</span><div class="rule-area" style="min-height:24pt"></div></div>
+<div class="ruled-field notes-row nm-notes"><span class="k">Notes</span><div class="rule-area boxed plain"></div></div>
 </div></div></section>
 <section class="sheet p2" aria-label="Page 2 Owner Leave-Behind">
 <header class="hdr2"><svg class="logo" viewBox="0 0 80 50" width="80pt" height="50pt" aria-label="Logo">
@@ -2112,102 +2195,76 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 <text x="47" y="38" fill="#cfe0ec" font-size="5.2" font-family="Public Sans, Outfit, sans-serif">Mineral Res.</text>
 </svg><div><h1>Your Well: Mesa Redonda Ranch Well 2</h1><div class="sub">Healy Collaborative Groundwater Monitoring Network</div></div></header>
 <div class="fn-info"><div class="row"><div class="kv"><span class="k">Site Name</span><span class="v">Mesa Redonda Ranch Well 2</span></div><div class="kv"><span class="k">Well Depth</span><span class="v">312.00 ft</span></div><div class="kv"><span class="k">MP Height</span><span class="v">2.10 ft</span></div></div><div class="row row2"><div class="kv"><span class="k">Point ID</span><span class="v">WL-0217</span></div><div class="kv"><span class="k">OSE #</span><span class="v">G-04218-POD1</span></div></div></div>
-<div class="hydbox"><h2>Depth to Water · 2018–2026</h2><svg class="hyd" viewBox="0 0 555 274" width="555pt" height="274pt" role="img" aria-label="Depth to water hydrograph">
-<rect x="46" y="14" width="493" height="226" fill="#fbfcfd" stroke="none"/>
+<div class="hydbox"><div class="hydhead"><h2>Depth to Water · 2021–2026</h2></div><svg class="hyd" viewBox="0 0 555 228" width="555pt" height="228pt" role="img" aria-label="Depth to water hydrograph">
+<text x="46" y="9.5" class="al" text-anchor="start">Depth to water below ground surface (ft) · shallower at top</text>
+<g transform="translate(0 14)">
+<rect x="46" y="14" width="493" height="166" fill="#fbfcfd" stroke="none"/>
 <line x1="46" y1="14.0" x2="539" y2="14.0" class="g"/>
-<text x="41" y="16.5" class="tk" text-anchor="end">37.0</text>
-<line x1="46" y1="46.3" x2="539" y2="46.3" class="g"/>
-<text x="41" y="48.8" class="tk" text-anchor="end">37.5</text>
-<line x1="46" y1="78.6" x2="539" y2="78.6" class="g"/>
-<text x="41" y="81.1" class="tk" text-anchor="end">38.0</text>
-<line x1="46" y1="110.9" x2="539" y2="110.9" class="g"/>
-<text x="41" y="113.4" class="tk" text-anchor="end">38.5</text>
-<line x1="46" y1="143.1" x2="539" y2="143.1" class="g"/>
-<text x="41" y="145.6" class="tk" text-anchor="end">39.0</text>
-<line x1="46" y1="175.4" x2="539" y2="175.4" class="g"/>
-<text x="41" y="177.9" class="tk" text-anchor="end">39.5</text>
-<line x1="46" y1="207.7" x2="539" y2="207.7" class="g"/>
-<text x="41" y="210.2" class="tk" text-anchor="end">40.0</text>
-<line x1="46" y1="240.0" x2="539" y2="240.0" class="g"/>
-<text x="41" y="242.5" class="tk" text-anchor="end">40.5</text>
-<line x1="46.0" y1="14" x2="46.0" y2="240" class="g"/>
-<text x="73.1" y="251" class="tk" text-anchor="middle">2018</text>
-<line x1="100.7" y1="14" x2="100.7" y2="240" class="g"/>
-<text x="127.9" y="251" class="tk" text-anchor="middle">2019</text>
-<line x1="155.5" y1="14" x2="155.5" y2="240" class="g"/>
-<text x="182.8" y="251" class="tk" text-anchor="middle">2020</text>
-<line x1="210.4" y1="14" x2="210.4" y2="240" class="g"/>
-<text x="237.5" y="251" class="tk" text-anchor="middle">2021</text>
-<line x1="265.1" y1="14" x2="265.1" y2="240" class="g"/>
-<text x="292.3" y="251" class="tk" text-anchor="middle">2022</text>
-<line x1="319.9" y1="14" x2="319.9" y2="240" class="g"/>
-<text x="347.0" y="251" class="tk" text-anchor="middle">2023</text>
-<line x1="374.6" y1="14" x2="374.6" y2="240" class="g"/>
-<text x="401.9" y="251" class="tk" text-anchor="middle">2024</text>
-<line x1="429.5" y1="14" x2="429.5" y2="240" class="g"/>
-<text x="456.7" y="251" class="tk" text-anchor="middle">2025</text>
-<line x1="484.3" y1="14" x2="484.3" y2="240" class="g"/>
-<text x="511.4" y="251" class="tk" text-anchor="middle">2026</text>
-<line x1="539.0" y1="14" x2="539.0" y2="240" class="g"/>
-<rect x="46" y="14" width="493" height="226" fill="none" class="ax"/>
-<text x="292.5" y="268" class="al" text-anchor="middle">Year</text>
-<text transform="translate(12 127.0) rotate(-90)" class="al" text-anchor="middle">Depth to water below ground surface (ft) · shallower at top</text>
-<polyline class="ln" points="61.9,72.1 90.2,97.9 116.5,52.7 144.8,104.4 172.1,85.0 199.4,136.7 226.7,110.9 254.0,143.1 281.5,117.3 308.8,169.0 335.9,130.2 364.3,162.5 390.5,136.7 417.8,181.9 446.2,139.3 474.5,189.0 499.7,154.8 528.2,176.7"/>
-<circle cx="61.9" cy="72.1" r="1.9" class="pt"/>
-<circle cx="90.2" cy="97.9" r="1.9" class="pt"/>
-<circle cx="116.5" cy="52.7" r="1.9" class="pt"/>
-<circle cx="144.8" cy="104.4" r="1.9" class="pt"/>
-<circle cx="172.1" cy="85.0" r="1.9" class="pt"/>
-<circle cx="199.4" cy="136.7" r="1.9" class="pt"/>
-<circle cx="226.7" cy="110.9" r="1.9" class="pt"/>
-<circle cx="254.0" cy="143.1" r="1.9" class="pt"/>
-<circle cx="281.5" cy="117.3" r="1.9" class="pt"/>
-<circle cx="308.8" cy="169.0" r="1.9" class="pt"/>
-<circle cx="335.9" cy="130.2" r="1.9" class="pt"/>
-<circle cx="364.3" cy="162.5" r="1.9" class="pt"/>
-<circle cx="390.5" cy="136.7" r="1.9" class="pt"/>
-<circle cx="417.8" cy="181.9" r="1.9" class="pt"/>
-<circle cx="446.2" cy="139.3" r="1.9" class="pt"/>
-<circle cx="474.5" cy="189.0" r="1.9" class="pt"/>
-<circle cx="499.7" cy="154.8" r="1.9" class="pt"/>
-<circle cx="528.2" cy="176.7" r="4.2" class="cur"/>
-<text x="531.2" y="206.7" class="cl" text-anchor="end">Most recent: ________ ft on ___/___/______</text>
+<text x="41" y="15.8" class="tk" text-anchor="end">28.5</text>
+<line x1="46" y1="37.7" x2="539" y2="37.7" class="g"/>
+<text x="41" y="39.5" class="tk" text-anchor="end">29.0</text>
+<line x1="46" y1="61.4" x2="539" y2="61.4" class="g"/>
+<text x="41" y="63.2" class="tk" text-anchor="end">29.5</text>
+<line x1="46" y1="85.1" x2="539" y2="85.1" class="g"/>
+<text x="41" y="86.9" class="tk" text-anchor="end">30.0</text>
+<line x1="46" y1="108.9" x2="539" y2="108.9" class="g"/>
+<text x="41" y="110.7" class="tk" text-anchor="end">30.5</text>
+<line x1="46" y1="132.6" x2="539" y2="132.6" class="g"/>
+<text x="41" y="134.4" class="tk" text-anchor="end">31.0</text>
+<line x1="46" y1="156.3" x2="539" y2="156.3" class="g"/>
+<text x="41" y="158.1" class="tk" text-anchor="end">31.5</text>
+<line x1="46" y1="180.0" x2="539" y2="180.0" class="g"/>
+<text x="41" y="181.8" class="tk" text-anchor="end">32.0</text>
+<line x1="46.0" y1="14" x2="46.0" y2="180" class="g"/>
+<text x="87.1" y="188.1" class="tk" text-anchor="middle">2021</text>
+<line x1="128.1" y1="14" x2="128.1" y2="180" class="g"/>
+<text x="169.2" y="188.1" class="tk" text-anchor="middle">2022</text>
+<line x1="210.3" y1="14" x2="210.3" y2="180" class="g"/>
+<text x="251.3" y="188.1" class="tk" text-anchor="middle">2023</text>
+<line x1="292.4" y1="14" x2="292.4" y2="180" class="g"/>
+<text x="333.6" y="188.1" class="tk" text-anchor="middle">2024</text>
+<line x1="374.7" y1="14" x2="374.7" y2="180" class="g"/>
+<text x="415.8" y="188.1" class="tk" text-anchor="middle">2025</text>
+<line x1="456.9" y1="14" x2="456.9" y2="180" class="g"/>
+<text x="497.9" y="188.1" class="tk" text-anchor="middle">2026</text>
+<line x1="539.0" y1="14" x2="539.0" y2="180" class="g"/>
+<rect x="46" y="14" width="493" height="166" fill="none" class="ax"/>
+<text x="292.5" y="200.6" class="al" text-anchor="middle">Year</text>
+<circle cx="60.0" cy="96.5" r="1.9" class="pt"/>
+<circle cx="69.0" cy="149.6" r="1.9" class="pt"/>
+<circle cx="145.0" cy="81.3" r="1.9" class="pt"/>
+<circle cx="246.9" cy="60.0" r="1.9" class="pt"/>
+<circle cx="284.7" cy="95.6" r="1.9" class="pt"/>
+<circle cx="390.3" cy="125.5" r="1.9" class="pt"/>
+</g>
 </svg></div>
-<div class="tbl" style="grid-template-columns:1.1fr 1.4fr 1fr">
+<div class="tm"><div class="tm-head"><div class="tt">Today's Measurement</div><span class="tm-prev">Last recorded: 30.85 ft (03/11/2025)</span></div>
+<div class="ts">Your water level measured on this visit:</div>
+<div class="tm-line"><span class="d">Date:</span><span>Depth to water:</span><span class="u">ft</span></div></div>
+<div class="tbl" style="grid-template-columns:0.55fr 1.5fr 1.8fr">
 <div class="th">Date</div>
 <div class="th fn-num">Depth to water below ground surface (ft)</div>
 <div class="th end">Level Status</div>
-<div class="td">10/21/2026</div>
-<div class="td fn-num">39.52</div>
-<div class="td stat end">Water level not affected</div>
-<div class="td z">04/14/2026</div>
-<div class="td z fn-num">39.18</div>
-<div class="td z stat end">Water level not affected</div>
-<div class="td">10/28/2025</div>
-<div class="td fn-num">39.71</div>
-<div class="td stat end">Site was pumped recently</div>
-<div class="td z">04/22/2025</div>
-<div class="td z fn-num">38.94</div>
-<div class="td z stat end">Water level not affected</div>
-<div class="td">10/15/2024</div>
-<div class="td fn-num">39.60</div>
-<div class="td stat end">Water level not affected</div>
-<div class="td z">04/16/2024</div>
-<div class="td z fn-num">38.90</div>
-<div class="td z stat end">Water level not affected</div>
-<div class="td">10/24/2023</div>
-<div class="td fn-num">39.30</div>
-<div class="td stat end">Water level not affected</div>
-<div class="td z">04/18/2023</div>
-<div class="td z fn-num">38.80</div>
-<div class="td z stat end">Water level not affected</div>
-<div class="td">10/19/2022</div>
-<div class="td fn-num">39.40</div>
-<div class="td stat end">Site was pumped recently</div>
-<div class="td z">04/20/2022</div>
-<div class="td z fn-num">38.60</div>
-<div class="td z stat end">Water level not affected</div>
-</div>
-<footer class="foot"><div class="r1"><div class="qrblk"><span class="lead">See your well data online</span><svg class="qr" viewBox="0 0 35 35" width="70pt" height="70pt" role="img" aria-label="QR code linking to the WL-0217 well record" shape-rendering="crispEdges"><rect width="35" height="35" fill="#fff"/><path fill="#111" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM32 1h1v1h-1zM33 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM27 2h1v1h-1zM33 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM24 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM33 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM33 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM33 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM4 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM33 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM26 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM3 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM32 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM33 23h1v1h-1zM2 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM1 25h1v1h-1zM4 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM1 27h1v1h-1zM2 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM29 28h1v1h-1zM1 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM1 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM7 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM1 31h1v1h-1zM3 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM7 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM18 31h1v1h-1zM21 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM29 31h1v1h-1zM33 31h1v1h-1zM1 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM1 33h1v1h-1zM2 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM5 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM9 33h1v1h-1zM10 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1z"/></svg><span class="url">weaver.newmexicowaterdata.org/location/WL-0217</span></div><div class="ask"><span class="q">For questions?</span><span>New Mexico Bureau of Geology &amp; Mineral Resources</span><span><span class="k">Field staff</span>Ethan Mamer&nbsp;·&nbsp;(575) 555-0148</span><span><span class="k">24-hour line</span>(575) 555-0199</span></div></div><div class="emails"><span>nmbg-waterlevels@nmt.edu</span><span>ethan.mamer@nmt.edu</span></div></footer>
+<div class="td">03/11/2025</div>
+<div class="td fn-num">30.85</div>
+<div class="td end">Water level not affected</div>
+<div class="td">11/28/2023</div>
+<div class="td fn-num">30.22</div>
+<div class="td end">Water level not affected</div>
+<div class="td">06/13/2023</div>
+<div class="td fn-num">29.47</div>
+<div class="td end">Water level not affected</div>
+<div class="td">03/17/2022</div>
+<div class="td fn-num">29.92</div>
+<div class="td end">Water level not affected</div>
+<div class="td">04/13/2021</div>
+<div class="td fn-num">31.36</div>
+<div class="td end">Water level not affected</div>
+<div class="td">03/04/2021</div>
+<div class="td fn-num">30.24</div>
+<div class="td end">Water level not affected</div>
+</div></div>
+<div class="tblnote">Each date is one visit by a hydrographer. When the dots are far apart, no one measured your well in between.</div>
+<footer class="foot"><div class="r1"><div class="qrblk"><span class="lead">See your well data online</span><svg class="qr" viewBox="0 0 35 35" width="70pt" height="70pt" role="img" aria-label="QR code linking to the WL-0217 well record" shape-rendering="crispEdges"><rect width="35" height="35" fill="#fff"/><path fill="#111" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM32 1h1v1h-1zM33 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM27 2h1v1h-1zM33 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM24 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM33 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM33 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM33 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM33 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM4 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM33 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM26 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM3 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM32 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM33 23h1v1h-1zM2 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM1 25h1v1h-1zM4 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM1 27h1v1h-1zM2 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM7 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM29 28h1v1h-1zM1 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM1 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM7 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM1 31h1v1h-1zM3 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM7 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM18 31h1v1h-1zM21 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM29 31h1v1h-1zM33 31h1v1h-1zM1 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM1 33h1v1h-1zM2 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM5 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM9 33h1v1h-1zM10 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1z"/></svg><span class="url">weaver.newmexicowaterdata.org/location/WL-0217</span></div><div class="ask"><span class="q">For questions?</span><span>New Mexico Bureau of Geology &amp; Mineral Resources</span><span><span class="k">Measured by</span>Ethan Mamer&nbsp;·&nbsp;(575) 555-0148</span></div></div><div class="emails"><span>For questions email us at nmbg-waterlevels@nmt.edu</span></div></footer>
 </section>
 </body></html>

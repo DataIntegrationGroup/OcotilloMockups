@@ -62,6 +62,17 @@ fi
 
 cp "$TMP/full.pdf" "$ROOT/assets/lofi_mockup_p2.pdf"
 
+# A render that misses the webfonts still prints — in fallback faces, at a
+# different weight and width. Judge it by what landed in the file, not by exit
+# status. fonts.googleapis.com is a network fetch inside the print run.
+if command -v pdffonts >/dev/null 2>&1; then
+  FONTS="$(pdffonts "$ROOT/assets/lofi_mockup_p2.pdf" 2>/dev/null || true)"
+  for want in PublicSans Outfit; do
+    printf '%s' "$FONTS" | grep -qi "$want" \
+      || { echo "webfont $want missing from the render — Google Fonts did not load; rerun" >&2; exit 1; }
+  done
+fi
+
 for f in p1 p2; do
   want=$( [ "$f" = p1 ] && echo 1 || echo 2 )
   got="$(count_pages "$ROOT/assets/lofi_mockup_$f.pdf")"
@@ -69,3 +80,13 @@ for f in p1 p2; do
   printf 'wrote assets/lofi_mockup_%s.pdf  %s pages  %s bytes\n' \
     "$f" "$got" "$(wc -c < "$ROOT/assets/lofi_mockup_$f.pdf" | tr -d ' ')"
 done
+
+# The wells preview loads these PDFs in an iframe, and a PDF already in the
+# browser's cache survives a re-render. Stamp the preview's URL suffix with a
+# hash of what was just written, so the pane always asks for the new bytes.
+KEY="$(cat "$ROOT/assets/lofi_mockup_p1.pdf" "$ROOT/assets/lofi_mockup_p2.pdf" | shasum -a 1 | cut -c1-10)"
+PREVIEW="$ROOT/wells-pdf-preview-mockup.html"
+if [ -f "$PREVIEW" ] && grep -q '?v=' "$PREVIEW"; then
+  sed -i '' -E "s/\?v=[A-Za-z0-9._-]+/?v=$KEY/g" "$PREVIEW"
+  printf 'stamped wells-pdf-preview-mockup.html  ?v=%s\n' "$KEY"
+fi
