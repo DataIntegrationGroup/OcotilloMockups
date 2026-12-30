@@ -1992,7 +1992,7 @@
             <a
               id="pv-open"
               class="btn btn-outline"
-              href="assets/lofi_mockup_p1.pdf?v=dc11cf36e6"
+              href="assets/lofi_mockup_p2.pdf?v=64c8a4aef9"
               target="_blank"
               rel="noopener"
               >Open in new tab</a
@@ -2006,9 +2006,10 @@
         <div class="mockup-note">
           <strong>Lo-fi mockup — not functional.</strong> Wells list → well → PDF
           preview inside the app shell; the preview pane is a real lo-fi PDF from
-          assets/lofi_mockup_p1.pdf, rendered by the browser's own PDF viewer. The
-          Owner Sheet toggle swaps the pane to assets/lofi_mockup_p2.pdf, the way the
-          app adds page 2. “Open in new tab” opens whichever PDF is in the pane, so
+          assets/lofi_mockup_p2.pdf (both pages: the Owner Sheet toggle starts on),
+          rendered by the browser's own PDF viewer. Switching the Owner Sheet toggle
+          off swaps the pane to assets/lofi_mockup_p1.pdf, page 1 alone, the way the
+          app omits page 2. “Open in new tab” opens whichever PDF is in the pane, so
           the browser's PDF viewer brings its own toolbar; the print and download
           icons there belong to Chrome, not to the app.
           Open questions flagged for review:
@@ -2025,7 +2026,8 @@
           Download PDF
           sits in the page header with “Open in new tab” beside it as a plain link to the PDF
           file, so each action appears once. The export-options panel (Optional Fields, Owner
-          Sheet, Reset) is gone: the rail replaced it.</p>
+          Sheet, Reset) is gone: the rail replaced it. The Owner Sheet toggle opens
+          <strong>On</strong> — the shipped single-well default — and switches off to page 1 alone.</p>
         </div>
 
         <div class="pv-layout">
@@ -2044,13 +2046,13 @@
               <div class="pdf-frame">
                 <iframe
                   id="pv-frame"
-                  src="assets/lofi_mockup_p1.pdf?v=dc11cf36e6"
+                  src="assets/lofi_mockup_p2.pdf?v=64c8a4aef9"
                   title="Field compilation notes preview — WL-0217"
                 ></iframe>
               </div>
               <div class="pdf-fallback helper">
                 Preview blank? This browser is not showing PDFs inline —
-                <a id="pv-fallback" href="assets/lofi_mockup_p1.pdf?v=dc11cf36e6">Open the field notes PDF</a>.
+                <a id="pv-fallback" href="assets/lofi_mockup_p2.pdf?v=64c8a4aef9">Open the field notes PDF</a>.
               </div>
             </div>
           </div>
@@ -2066,7 +2068,7 @@
               <div class="field">
                 <div class="field-label">Owner Sheet</div>
                 <div>
-                  <button type="button" class="toggle-chip" aria-pressed="false" aria-label="Owner Sheet">Off</button>
+                  <button type="button" class="toggle-chip on" aria-pressed="true" aria-label="Owner Sheet">On</button>
                 </div>
                 <div class="helper">Adds page 2.</div>
               </div>
@@ -2087,14 +2089,15 @@
       </div>
     </div>
     <script>
-      // mockup only: the Owner Sheet chip flips colour and swaps the preview to
-      // page 2's PDF. Off = page 1 alone, on = the version that adds the owner sheet.
+      // mockup only: the Owner Sheet chip starts on (the shipped single-well
+      // default) and flips colour, swapping the preview between page 2's PDF
+      // (both pages) and page 1 alone.
       (function () {
         // Not cosmetic: a PDF already loaded in the pane stays in the browser's
         // cache, so without a changing suffix the shell goes on showing the previous
         // render. assets/render.sh rewrites this suffix from the hash of the PDFs it
         // just wrote — do not hand-maintain it.
-        var V = "?v=dc11cf36e6";
+        var V = "?v=64c8a4aef9";
         var pages = {
           off: "assets/lofi_mockup_p1.pdf" + V,
           on: "assets/lofi_mockup_p2.pdf" + V,

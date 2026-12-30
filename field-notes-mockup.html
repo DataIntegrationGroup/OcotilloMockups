@@ -2046,8 +2046,8 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
       the hydrograph is a fixed illustration; “Printed 11/16/2026” is a literal string.</li>
     <li><strong>Settled:</strong> (1) a well with no prior reading leaves the Previous-DTW line as
       <em>blank space</em> — no dash, no “N/A”; (2) page 2 <em>is</em> the owner page, and it sits behind
-      the export toggle (BDMS-1508) — off by default, expected on a single-well preview and off for a
-      batch, with the intent that it can be switched on for a batch export; (3) the photo column shows at most <em>three</em> images, chosen in the app —
+      the export toggle (BDMS-1508) — on by default on a single-well preview and on a batch, with a
+      dialog toggle to switch it off (Rob, 2026-12-19; the earlier batch-off draft is superseded); (3) the photo column shows at most <em>three</em> images, chosen in the app —
       ordering which three is out of scope here; (4) the identity QR, a fixed square inside its cell in the right-hand column of the identity
       block, is a mockup placeholder standing in for the code the app generates at export — not a generated code, and not required to scan; (5) the report renders at the implementation's single
       density — the Density control in today's preview is being removed as an option, not re-mapped
@@ -2131,8 +2131,11 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
       height its old pair row used to occupy and the block ends flush at the LAST MEASUREMENTS band.
       Spacing grows by about 4 pt a gap; no write-in box does — a taller note box is the one thing
       Liz has asked for twice not to do.</li>
-    <li><strong>Still open:</strong> in a batch with page 2 switched on, repeat the owner page
-      after every well or once per packet.</li>
+    <li><strong>Settled 2026-12-29 — the batch owner page:</strong> the Owner Sheet toggle
+      defaults <em>on</em> for a single well and for a batch, and switches off in the export
+      dialog. With it on, a batch prints the owner page after every well's field sheet — two
+      pages per well, in well order — and with it off, one page per well. This closes the
+      earlier batch-off default and the batch repetition question.</li>
   </ul>
 </div>
 <section class="sheet p1" aria-label="Page 1 Field Compilation Notes">
@@ -2194,7 +2197,7 @@ font-size:8.5pt;line-height:1.25;padding:24pt;display:flex;flex-wrap:wrap;gap:24
 <text x="47" y="31" fill="#cfe0ec" font-size="5.2" font-family="Public Sans, Outfit, sans-serif">Geology &amp;</text>
 <text x="47" y="38" fill="#cfe0ec" font-size="5.2" font-family="Public Sans, Outfit, sans-serif">Mineral Res.</text>
 </svg><div><h1>Your Well: Mesa Redonda Ranch Well 2</h1><div class="sub">Healy Collaborative Groundwater Monitoring Network</div></div></header>
-<div class="fn-info"><div class="row"><div class="kv"><span class="k">Site Name</span><span class="v">Mesa Redonda Ranch Well 2</span></div><div class="kv"><span class="k">Well Depth</span><span class="v">312.00 ft</span></div><div class="kv"><span class="k">MP Height</span><span class="v">2.10 ft</span></div></div><div class="row row2"><div class="kv"><span class="k">Point ID</span><span class="v">WL-0217</span></div><div class="kv"><span class="k">OSE #</span><span class="v">G-04218-POD1</span></div></div></div>
+<div class="fn-info"><div class="row"><div class="kv"><span class="k">Site Name</span><span class="v">Mesa Redonda Ranch Well 2</span></div><div class="kv"><span class="k">Well Depth</span><span class="v">312.00 ft</span></div><div class="kv"><span class="k">MP Height</span><span class="v">2.10 ft</span></div></div><div class="row row2"><div class="kv"><span class="k">Point ID</span><span class="v">WL-0217</span></div><div class="kv"><span class="k">OSEPOD ID</span><span class="v">G-04218-POD1</span></div></div></div>
 <div class="hydbox"><div class="hydhead"><h2>Depth to Water · 2021–2026</h2></div><svg class="hyd" viewBox="0 0 555 228" width="555pt" height="228pt" role="img" aria-label="Depth to water hydrograph">
 <text x="46" y="9.5" class="al" text-anchor="start">Depth to water below ground surface (ft) · shallower at top</text>
 <g transform="translate(0 14)">
